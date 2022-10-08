@@ -3,11 +3,11 @@
   "version": "1.0.0",
   "license": "MIT",
   "scripts": {
-    "start": "webpack serve",
-    "start:standalone": "webpack serve --env standalone",
-    "dev": "yarn start --port=5013",
+    "start": "node init && webpack serve",
+    "start:standalone": "node init && webpack serve --env standalone",
+    "dev": "node init && yarn start --port=5013",
     "analyze": "webpack --mode=production --env analyze",
-    "build": "webpack --mode=production"
+    "build": "node init && webpack --mode=production"
   },
   "devDependencies": {
     "@babel/core": "^7.15.0",

@@ -7,11 +7,11 @@
   },
   "license": "MIT",
   "scripts": {
-    "start": "serve dist/ -p 9001",
+    "start": "node init && serve dist/ -p 9001",
     "open": "opener http://localhost:9009",
-    "dev:root": "yarn --cwd root-config dev",
-    "dev:messaging": "yarn --cwd zc_messaging dev",
-    "dev": "concurrently yarn:dev:*",
+    "dev:root": "node init && yarn --cwd root-config dev",
+    "dev:messaging": "node init && yarn --cwd zc_messaging dev",
+    "dev": "node init && concurrently yarn:dev:*",
     "lint": "concurrently yarn:lint:*",
     "lint:messaging": "eslint zc_messaging/src --ext ts --ext tsx --ext js --fix",
     "lint:root": "eslint root-config/src --ext ts --ext tsx --ext js --fix",
@@ -23,9 +23,9 @@
     "setup:messaging": "cd zc_messaging && yarn",
     "clean:fresh": "rimraf node_modules root-config/node_modules root-config/yarn.lock zc_messaging/node_modules zc_messaging/yarn.lock",
     "clean": "rimraf dist",
-    "build": "concurrently --kill-others-on-fail -m 1 \"yarn run clean\" \"yarn:build:*\"",
-    "build:root": "cd root-config && yarn build",
-    "build:messaging": "cd zc_messaging && yarn build"
+    "build": "node init && concurrently --kill-others-on-fail -m 1 \"yarn run clean\" \"yarn:build:*\"",
+    "build:root": "node init && cd root-config && yarn build",
+    "build:messaging": "node init && cd zc_messaging && yarn build"
   },
   "devDependencies": {
     "concurrently": "^6.2.1",
