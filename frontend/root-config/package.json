@@ -4,8 +4,8 @@
   "license": "MIT",
   "scripts": {
     "clean": "rimraf dist",
-    "dev": "webpack serve --port 9009 --env isLocal",
-    "build": "webpack --mode=production"
+    "dev": "node init && webpack serve --port 9009 --env isLocal",
+    "build": "node init && webpack --mode=production"
   },
   "devDependencies": {
     "@babel/core": "^7.15.0",
